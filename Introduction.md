@@ -1,5 +1,3 @@
-## Introduction
-
 Copycat is a distributed coordination framework built on the
 [Raft consensus protocol](https://raftconsensus.github.io/). Copycat facilitates numerous types of strongly consistent
 distributed data structures - referred to as [resources](#resources) - based on a replicated log. Each Copycat
