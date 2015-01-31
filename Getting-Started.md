@@ -1,5 +1,3 @@
-## Getting started
-
 The Copycat project is structured as several Maven submodules.
 
 The primary module for Copycat is the `copycat-api` module. The Copycat API module aggregates all of the resource
