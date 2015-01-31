@@ -24,14 +24,14 @@ Each of the Copycat resource modules can be used independently of one another an
 
 #### Thread safety
 
-All of Copycat's user-facing APIs are thread safe. Additionally, each of Copycat's [resources](#resources) and their
-related [clusters](#resource-clusters) are executed on a single thread-per-resource.
+All of Copycat's user-facing APIs are thread safe. Additionally, each of Copycat's [resources](resources) and their
+related [clusters](resources#resource-clusters) are executed on a single thread-per-resource.
 
 ### Configuring the protocol
 
 Copycat supports a pluggable protocol that allows developers to integrate a variety of frameworks into the Copycat
 cluster. Each Copycat cluster must specific a `Protocol` in the cluster's `ClusterConfig`. For more information
-see the section on [protocols](#protocols).
+see the section on [protocols](protocols).
 
 ```java
 ClusterConfig cluster = new ClusterConfig()
@@ -50,7 +50,7 @@ protocol {
 }
 ```
 
-Copycat core protocol implementations include [Netty](#netty-protocol), [Vert.x](#vertx), and [Vert.x 3](vertx-3).
+Copycat core protocol implementations include [Netty](protocols#netty-protocol), [Vert.x](protocols#vertx), and [Vert.x 3](vertx-3).
 Each protocol implementation is separated into an independent module which can be added as a Maven dependency.
 
 ```xml
@@ -66,11 +66,11 @@ the `LocalProtocol` for testing, you should use the same `LocalProtocol` instanc
 
 ### Setting up the cluster
 
-In order to connect your `Copycat` instance to [the Copycat cluster](#the-copycat-cluster), you must add a set of
+In order to connect your `Copycat` instance to [the Copycat cluster](the-copycat-cluster), you must add a set of
 protocol-specific URIs to the `ClusterConfig`. The cluster configuration specifies how to find the *active* members -
 the core voting members of the Copycat cluster - by defining a simple list of active members URIs. Passive members are
 not defined in the cluster configuration. Rather, they are added dynamically to the cluster via a gossip protocol.
-For more about active members see the section on [cluster members](#active-members).
+For more about active members see the section on [cluster members](the-copycat-cluster#active-members).
 
 ```java
 ClusterConfig cluster = new ClusterConfig()
@@ -99,7 +99,7 @@ members: [
 Note that member URIs must be unique and all members of the cluster must agree with the configured protocol. Member URIs
 will be checked at configuration time for validity.
 
-Because of the design of the [Raft algorithm](#strong-consistency-and-copycats-raft-consensus-protocol), it is strongly
+Because of the design of the [Raft algorithm](architecture#strong-consistency-and-copycats-raft-consensus-protocol), it is strongly
 recommended that any Copycat cluster have *at least three active voting members*. Raft requires a majority of the
 cluster to be available in order to accept writes. Since passive members don't participate in the Raft protocol, only
 active members contribute towards this membership count. So, for instance, a cluster of three active members can
@@ -122,7 +122,7 @@ Copycat copycat = Copycat.create("tcp://123.456.789.3", cluster);
 ```
 
 When a `Copycat` instance is constructed, a central replicated state machine is created for the entire Copycat cluster.
-This state machine is responsible for maintaining the state of all [cluster resources](#resources). In other words, it
+This state machine is responsible for maintaining the state of all [cluster resources](resources). In other words, it
 acts as a central registry for other log based structures created within the cluster. This allows Copycat to
 coordinate the creation, usage, and deletion of multiple log-based resources within the same cluster.
 
@@ -133,12 +133,12 @@ CompletableFuture<Copycat> future = copycat.open();
 future.get();
 ```
 
-When the `Copycat` instance is opened, all the [resources](#resources) defined in the
-[configuration](#configuring-resources) will be opened and begin participating in leader election and log replication.
+When the `Copycat` instance is opened, all the [resources](resources) defined in the
+[configuration](resources#configuring-resources) will be opened and begin participating in leader election and log replication.
 
 ### Accessing the Copycat cluster
 Each `Copycat` instance contains a reference to the global `Cluster`. The cluster handles communication between
-Copycat instances and provides a vehicle through which users can [communicate](#messaging) with other Copycat instances
+Copycat instances and provides a vehicle through which users can [communicate](the-copycat-cluster#direct-messaging) with other Copycat instances
 as well. To get a copy of the Copycat `Cluster` simply call the `cluster` getter on the `Copycat` instance.
 
 ```java
@@ -146,4 +146,4 @@ Cluster cluster = copycat.cluster();
 ```
 
 For more information on using the `Cluster` object to communicate with other members of the cluster see the section
-on [the Copycat cluster](#the-copycat-cluster).
+on [the Copycat cluster](the-copycat-cluster).
