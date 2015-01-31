@@ -1,5 +1,3 @@
-## Configuration
-
 All Copycat configuration types - `CopycatConfig`, `ClusterConfig`, `ResourceConfig`, etc - are backed by the excellent
 [Typesafe Config](https://github.com/typesafehub/config) library.
 
