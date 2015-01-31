@@ -30,7 +30,7 @@ The following image depicts the partitioning of resources across the Copycat clu
 ![Copycat resources](http://s15.postimg.org/56oyaa7cr/Copycat_Resources_New_Page.png)
 
 Each [resource](resources) in the cluster has its own related logical `Cluster` through which it communicates with
-other members of the [resource's cluster](logs/#resource-clusters). Just as each resource performs replication for its
+other members of the [resource's cluster](resources/#resource-clusters). Just as each resource performs replication for its
 associated [log](architecture/#logs), so too does each resource cluster perform leader elections independently of other resources
 in the cluster. Additionally, Copycat's global and resource clusters can be used to send arbitrary messages between
 members of the cluster or execute tasks on members remotely.
