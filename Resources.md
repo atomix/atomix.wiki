@@ -1,5 +1,3 @@
-## Resources
-
 Each Copycat instance can support any number of various named resources. *Resource* is an abstract term for all of the
 high level log-based data types provided by Copycat. Ultimately, each resource - whether is be an
 [event log](#event-logs), [state log](#state-logs), [state machine](#state-machines), or [collection](#collections) -
