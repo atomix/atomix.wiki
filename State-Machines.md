@@ -5,7 +5,7 @@ interface that allows users to operate on state machines either synchronously or
 ### Creating a state machine
 
 To create a replicated state machine, you first must design an interface for the state machine states. In this case
-we'll use one of Copycat's provided [collections](#collections) as an example.
+we'll use one of Copycat's provided [collections](collections) as an example.
 
 States are used internally by Copycat to apply state machine commands and queries and transition between multiple
 logical states. Each state within a state machine must implement a consistent explicitly defined interface. In this
