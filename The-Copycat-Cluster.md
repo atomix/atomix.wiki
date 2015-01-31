@@ -7,7 +7,7 @@ messaging. This allows Copycat to support multiple contexts within the same clus
 
 ### Members
 
-The Copycat cluster consists of two different types of members, [active](#active) and [passive](#passive). Copycat's
+The Copycat cluster consists of two different types of members, [active](#active-members) and [passive](#passive-members). Copycat's
 resource behavior differs on each member of the cluster according to the member type. Additionally, each Copycat
 instance maintains several versions of the cluster configuration - one global version and a cluster for each
 resource. This allows for a flexible replication model where different resources within the same Copycat cluster
@@ -82,7 +82,7 @@ assert copycat.cluster().member().type() == Member.Type.PASSIVE;
 ```
 
 See below for more information on
-[eventual consistency and Copycat's gossip protocol](#eventual-consistency-and-copycats-gossip-protocol).
+[eventual consistency and Copycat's gossip protocol](architecture#eventual-consistency-and-copycats-gossip-protocol).
 
 ### Member states
 
@@ -99,7 +99,7 @@ resource cluster is guaranteed to also be present in the global Copycat cluster,
 may not be present in each resource cluster. This is because some passive members of the Copycat cluster may not have
 opened all resources, and some resources may simply not be assigned to some active members of the cluster. Only once a
 resource is opened on a passive member of the cluster will it join the resource's cluster and participate in
-asynchronous replication via the [gossip protocol](#eventual-consistency-and-copycats-gossip-protocol).
+asynchronous replication via the [gossip protocol](architecture#eventual-consistency-and-copycats-gossip-protocol).
 
 ### Leader election
 
