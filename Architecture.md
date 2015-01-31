@@ -41,9 +41,9 @@ In Raft, all writes are required to go through a cluster leader. Because Raft is
 means the algorithm must be designed to elect a leader when an existing leader's node crashes.
 
 In Copycat, since each resource maintains its own replicated log, leader elections are performed among the
-[active member](#active-member) replicas for each resource in the cluster. This means at any given point in time,
+[active member](the-copycat-cluster#active-member) replicas for each resource in the cluster. This means at any given point in time,
 leaders for various resources could reside on different members of the cluster. However,
-[passive members](#passive-members) cannot be elected leader as they do not participate in the Raft consensus algorithm.
+[passive members](the-copycat-cluster#passive-members) cannot be elected leader as they do not participate in the Raft consensus algorithm.
 For instance, in a cluster with three active members and ten passive members, the leader for an event log
 could be active member *A*, while a state machine's leader could be active member *C*, but neither resource's leader
 could be any passive member of the cluster. Copycat's `Cluster` and its related Raft implementation are designed to act
@@ -125,7 +125,7 @@ trade-offs. Copycat provides three different `Consistency` modes:
   pretty crazy set of circumstances if you ask me :-)
 * `WEAK` - Queries can be performed on any member of the cluster. When a member receives a query request, if the query's
   consistency mode is `WEAK` then the query will be immediately applied to that member's state machine. This rule
-  also applies for [passive members](#passive-members).
+  also applies for [passive members](the-copycat-cluster#passive-members).
 
 While this functionality is not exposed by all resource APIs externally, Copycat allows read consistency to be specified
 on a per-request basis via the `QueryRequest`.
@@ -169,16 +169,16 @@ to the state machine.
 
 ### Eventual consistency and Copycat's gossip protocol
 
-While the [active members](#active-members) of the Copycat cluster perform consistent replication of
-[resources](#resources) via the [Raft consensus protocol](#strong-consistency-and-copycats-raft-consensus-protocol),
-[passive members](#passive-members) receive replicated logs via a simple gossip protocol. This allows Copycat to
+While the [active members](the-copycat-cluster#active-members) of the Copycat cluster perform consistent replication of
+[resources](resources) via the [Raft consensus protocol](#strong-consistency-and-copycats-raft-consensus-protocol),
+[passive members](the-copycat-cluster#passive-members) receive replicated logs via a simple gossip protocol. This allows Copycat to
 support clusters much larger than a standard Raft cluster by making some consistency concessions.
 
 #### Passive membership
 
 Every member of the Copycat cluster participates in a simple gossip protocol that aids in cluster membership detection.
-When a [passive member](#passive-members) joins the Copycat cluster, it immediately begins gossiping with the
-configured [active members](#active-members) of the cluster. This gossip causes the active members to add the new
+When a [passive member](the-copycat-cluster#passive-members) joins the Copycat cluster, it immediately begins gossiping with the
+configured [active members](the-copycat-cluster#active-members) of the cluster. This gossip causes the active members to add the new
 passive member to the cluster configuration, which they gossip with other members of the cluster, including passive
 members. All gossip is performed by periodically selecting three random members of the cluster with which to share
 membership information. The gossip protocol uses a vector clock to share membership information between nodes. When
