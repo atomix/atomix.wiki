@@ -1,5 +1,3 @@
-## State machines
-
 The most common use case for consensus algorithms is to support a strongly consistent replicated state machine.
 Replicated state machines are similarly an essential feature of Copycat. Copycat provides a unique, proxy based
 interface that allows users to operate on state machines either synchronously or asynchronously.
