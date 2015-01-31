@@ -1,7 +1,7 @@
 Each Copycat instance can support any number of various named resources. *Resource* is an abstract term for all of the
 high level log-based data types provided by Copycat. Ultimately, each resource - whether is be an
-[event log](#event-logs), [state log](#state-logs), [state machine](#state-machines), or [collection](#collections) -
-is backed by a Raft replicated [log](#logs) that is managed by the Copycat cluster coordinator internally.
+[event log](event-logs), [state log](state-logs), [state machine](state-machines), or [collection](collections) -
+is backed by a Raft replicated [log](architecture/#logs) that is managed by the Copycat cluster coordinator internally.
 
 ### Resource lifecycle
 
@@ -195,7 +195,7 @@ EventLogConfig config = new EventLogConfig()
   .withExecutor(new VertxEventLoopExecutor(vertx));
 ```
 
-All user facing callbacks within the resource and its related [cluster](#resource-clusters) will be executed with
+All user facing callbacks within the resource and its related [cluster](resources#resource-clusters) will be executed with
 the given `Executor` instance.
 
 To configure the executor for the global Copycat cluster and instance, add an `Executor` to the `CopycatConfig`:
