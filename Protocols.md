@@ -92,7 +92,7 @@ CopycatConfig config = new CopycatConfig()
 The Vert.x 3 protocol module provides an event bus protocol implementation for [Vert.x 3](http://vertx.io). To add the
 Vert.x 3 protocol to your Maven project, add the `copycat-vertx3` module to your `pom.xml`:
 
-```
+```xml
 <dependency>
   <groupId>net.kuujo.copycat</groupId>
   <artifactId>copycat-vertx3</artifactId>
