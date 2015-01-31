@@ -55,7 +55,7 @@ protocol {
 Copycat core protocol implementations include [Netty](#netty-protocol), [Vert.x](#vertx), and [Vert.x 3](vertx-3).
 Each protocol implementation is separated into an independent module which can be added as a Maven dependency.
 
-```
+```xml
 <dependency>
   <groupId>net.kuujo.copycat</groupId>
   <artifactId>copycat-netty</artifactId>
