@@ -1,5 +1,5 @@
 In a partially academic effort, Copycat provides a variety of strongly consistent distributed data structures built on
-top of its [state machine](#state-machines) framework.
+top of its [state machine](state-machines) framework.
 * [AsyncMap](#asyncmap)
 * [AsyncList](#asynclist)
 * [AsyncSet](#asyncset)
@@ -39,8 +39,8 @@ AsyncList.<String>create("my-list", cluster).open().thenAccept(list -> {
 
 ### AsyncMap
 
-Copycat's map implementation uses a simple [state machine](#state-machines) to provide access to a consistent
-distributed map via state machine [proxies](#synchronous-proxies).
+Copycat's map implementation uses a simple [state machine](state-machines) to provide access to a consistent
+distributed map via state machine [proxies](state-machines#synchronous-proxies).
 
 To create a map via the `Copycat` API, use the `map` method:
 
@@ -83,8 +83,8 @@ AsyncMap.<String, String>create("tcp://123.456.789.0", cluster, config).open().t
 
 ### AsyncList
 
-Copycat's list implementation uses a simple [state machine](#state-machines) to provide access to a consistent
-distributed list via state machine [proxies](#synchronous-proxies).
+Copycat's list implementation uses a simple [state machine](state-machines) to provide access to a consistent
+distributed list via state machine [proxies](state-machines#synchronous-proxies).
 
 To create a list via the `Copycat` API, use the `list` method:
 
@@ -127,8 +127,8 @@ AsyncList.<String>create("tcp://123.456.789.0", cluster, config).open().thenAcce
 
 ### AsyncSet
 
-Copycat's set implementation uses a simple [state machine](#state-machines) to provide access to a consistent
-distributed set via state machine [proxies](#synchronous-proxies).
+Copycat's set implementation uses a simple [state machine](state-machines) to provide access to a consistent
+distributed set via state machine [proxies](state-machines#synchronous-proxies).
 
 To create a set via the `Copycat` API, use the `set` method:
 
@@ -171,8 +171,8 @@ AsyncSet.<String>create("tcp://123.456.789.0", cluster, config).open().thenAccep
 
 ### AsyncMultiMap
 
-Copycat's multimap implementation uses a simple [state machine](#state-machines) to provide access to a consistent
-distributed multimap via state machine [proxies](#synchronous-proxies).
+Copycat's multimap implementation uses a simple [state machine](state-machines) to provide access to a consistent
+distributed multimap via state machine [proxies](state-machines#synchronous-proxies).
 
 To create a multimap via the `Copycat` API, use the `multiMap` method:
 
@@ -215,8 +215,8 @@ AsyncMultiMap.<String, String>create("tcp://123.456.789.0", cluster, config).ope
 
 ### AsyncLock
 
-Copycat's lock implementation uses a simple [state machine](#state-machines) to provide access to a consistent
-distributed lock via state machine [proxies](#synchronous-proxies).
+Copycat's lock implementation uses a simple [state machine](state-machines) to provide access to a consistent
+distributed lock via state machine [proxies](state-machines#synchronous-proxies).
 
 To create a lock via the `Copycat` API, use the `lock` method:
 
