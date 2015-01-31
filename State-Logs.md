@@ -119,7 +119,7 @@ stateLog.registerQuery("get", index -> data.get(index), Consistency.FULL);
 
 ### Submitting operations to the state log
 
-Once [commands](#state-commands) and [queries](#state-queries) have been registered on the log, commands and queries
+Once [commands](#state-commands) and [queries](state-logs#state-queries) have been registered on the log, commands and queries
 can be submitted to the log. To submit a named operation to the log, call the `submit` method.
 
 ```java
@@ -127,7 +127,7 @@ stateLog.submit("add", "Hello world!");
 ```
 
 The `CompletableFuture` returned by the `submit` method will be completed once the entry has been logged and replicated
-on a majority of the resource's [active member](#active-members) replicas.
+on a majority of the resource's [active member](the-copycat-cluster#active-members) replicas.
 
 ### Snapshotting
 
@@ -152,5 +152,5 @@ stateLog.installWith(data -> {
 ```
 
 Don't worry, Copycat will handle all the complexity of persisting, loading, and replicating snapshots. If you want to
-see what can be built on top of the Copycat state log, see Copycat's replicated [state machine](#state-machine)
+see what can be built on top of the Copycat state log, see Copycat's replicated [state machine](state-machines)
 implementation.
