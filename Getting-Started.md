@@ -5,7 +5,7 @@ The Copycat project is structured as several Maven submodules.
 The primary module for Copycat is the `copycat-api` module. The Copycat API module aggregates all of the resource
 modules into a single API, and allows multiple distributed resources to be created within a single Copycat instance.
 
-```
+```xml
 <dependency>
   <groupId>net.kuujo.copycat</groupId>
   <artifactId>copycat-api</artifactId>
