@@ -1,3 +1,4 @@
+### User Manual
 1. [Introduction](#introduction)
 1. [Getting started](#getting-started)
 1. [Configuration](#configuration)
