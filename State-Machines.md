@@ -78,7 +78,7 @@ of the high level `Copycat` interface which aggregates all resource types into a
 
 To use the state machine as a standalone service, simply add the `copycat-state-machine` module as a Maven dependency:
 
-```
+```xml
 <dependency>
   <groupId>net.kuujo.copycat</groupId>
   <artifactId>copycat-state-machine</artifactId>
