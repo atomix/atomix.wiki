@@ -1,13 +1,1 @@
-# User Manual
-1. [Introduction](introduction)
-1. [Getting started](getting-started)
-1. [Configuration](configuration)
-1. [Resources](resources)
-1. [State machines](state-machines)
-1. [Event logs](event-logs)
-1. [State logs](state-logs)
-1. [Leader elections](leader-elections)
-1. [Collections](collections)
-1. [The Copycat cluster](the-copycat-cluster)
-1. [Protocols](protocols)
-1. [Architecture](architecture)
+TODO
